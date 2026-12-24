@@ -17,7 +17,7 @@ import {
   AlertCircle,
   Loader2,
 } from 'lucide-react';
-import { GithubMark, LinkedinMark } from '../components/icons/BrandMarks';
+import { DevtoMark, GithubMark, LinkedinMark, XMark } from '../components/icons/BrandMarks';
 
 const COOLDOWN_MS = 30000;
 
@@ -133,6 +133,10 @@ export const ConnectPage: React.FC = () => {
                 <div className="p-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-primary)] group-hover:text-[var(--color-secondary)] transition-colors">
                   {link.platform === 'GitHub' ? (
                     <GithubMark className="w-5 h-5" />
+                  ) : link.platform === 'X' ? (
+                    <XMark className="w-5 h-5" />
+                  ) : link.platform === 'dev.to' ? (
+                    <DevtoMark className="text-xs" />
                   ) : (
                     <LinkedinMark className="w-5 h-5" />
                   )}
@@ -147,6 +151,10 @@ export const ConnectPage: React.FC = () => {
               <p className="text-xs text-[var(--color-text-muted)] leading-relaxed mb-4">
                 {link.platform === 'GitHub'
                   ? t('connectGithubDesc')
+                  : link.platform === 'X'
+                  ? t('connectXDesc')
+                  : link.platform === 'dev.to'
+                  ? t('connectDevtoDesc')
                   : t('connectLinkedinDesc')}
               </p>
             </div>

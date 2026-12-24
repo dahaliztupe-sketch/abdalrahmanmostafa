@@ -2,6 +2,19 @@ import { Language, ProfileSettingsRecord, SeoOverride } from '../types/index.ts'
 import { RouteName } from '../router/router.ts';
 import { PROJECTS } from '../data/portfolioData.ts';
 
+/** The one canonical origin for this portfolio. Every canonical tag, sitemap,
+ * robots file and JSON-LD URL points here, whichever mirror served the page,
+ * so search engines see a single site instead of duplicates. */
+export const CANONICAL_SITE_URL = 'https://abdalrahman-neural-atlas.pages.dev';
+
+/** Official public profiles, also used as JSON-LD sameAs. */
+export const OFFICIAL_SOCIAL_URLS: readonly string[] = [
+  'https://www.linkedin.com/in/abdalrahmanmostafa',
+  'https://github.com/dahaliztupe-sketch',
+  'https://x.com/abdalrahman_mst',
+  'https://dev.to/abdalrahman_mst',
+];
+
 export interface StructuredSeoInput {
   routeName: RouteName;
   language: Language;
@@ -55,7 +68,7 @@ export function buildStructuredDataJsonLd(input: StructuredSeoInput): Record<str
   const { routeName, language, title, description, canonicalUrl, origin, profile, override } = input;
   const authorName = language === 'ar' ? profile.nameAr : profile.nameEn;
   const authorUrl = origin || canonicalUrl;
-  const sameAs = [profile.githubUrl, profile.linkedinUrl].filter(Boolean);
+  const sameAs = [...new Set([profile.githubUrl, profile.linkedinUrl, ...OFFICIAL_SOCIAL_URLS].filter(Boolean))];
   const langCode = language === 'ar' ? 'ar' : 'en';
 
   // Strictly omit private contact email from public JSON-LD
@@ -248,7 +261,13 @@ export function normalizeSiteUrl(raw?: string | null): string {
 }
 
 export function resolveBaseSiteUrl(envSiteUrl?: string | null, runtimeOrigin?: string | null): string {
-  return normalizeSiteUrl(envSiteUrl) || normalizeSiteUrl(runtimeOrigin);
+  const configured = normalizeSiteUrl(envSiteUrl);
+  if (configured) return configured;
+  // Local development keeps its own origin so canonicals stay clickable while
+  // testing; any deployed mirror canonicalises to the official domain.
+  const runtime = normalizeSiteUrl(runtimeOrigin);
+  if (runtime && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(runtime)) return runtime;
+  return CANONICAL_SITE_URL;
 }
 
 export function resolveRobotsMetaContent(routeName: RouteName, override?: SeoOverride | null): string {
@@ -274,7 +293,7 @@ export const PUBLIC_STATIC_SITEMAP_ROUTES: ReadonlyArray<{
 ];
 
 export function generateSitemapXml(siteUrl?: string | null): string {
-  const base = normalizeSiteUrl(siteUrl);
+  const base = normalizeSiteUrl(siteUrl) || CANONICAL_SITE_URL;
   const projectRoutes = PROJECTS.filter((p) => p.visibility === 'public').map((p) => ({
     path: `/projects/${p.id}`,
     changefreq: 'monthly',
@@ -301,8 +320,8 @@ export function generateSitemapXml(siteUrl?: string | null): string {
 }
 
 export function generateRobotsTxt(siteUrl?: string | null): string {
-  const base = normalizeSiteUrl(siteUrl);
-  const sitemapLine = base ? `Sitemap: ${base}/sitemap.xml` : 'Sitemap: /sitemap.xml';
+  const base = normalizeSiteUrl(siteUrl) || CANONICAL_SITE_URL;
+  const sitemapLine = `Sitemap: ${base}/sitemap.xml`;
   return [
     'User-agent: *',
     'Allow: /',

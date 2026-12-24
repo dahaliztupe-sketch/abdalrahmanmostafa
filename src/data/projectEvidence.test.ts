@@ -45,7 +45,7 @@ test('a deployment URL in the repo field is shown as a live site, never as the r
 });
 
 test('isCodeHostUrl only accepts code hosts', () => {
-  assert.equal(isCodeHostUrl('https://github.com/dahaliztupe-sketch/Neural-Atlas-'), true);
+  assert.equal(isCodeHostUrl('https://github.com/dahaliztupe-sketch/abdalrahmanmostafa'), true);
   assert.equal(isCodeHostUrl('https://gitlab.com/example/repo'), true);
   assert.equal(isCodeHostUrl('https://neural-atlas-abdalrahman.netlify.app'), false);
   assert.equal(isCodeHostUrl(undefined), false);

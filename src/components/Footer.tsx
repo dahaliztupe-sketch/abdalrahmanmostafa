@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { isValidUrl } from '../services/contentRepository';
-import { GithubMark, LinkedinMark } from './icons/BrandMarks';
+import { DevtoMark, GithubMark, LinkedinMark, XMark } from './icons/BrandMarks';
 import { PWAInstallButton } from './PWAInstallButton';
 import { BrandLogo } from './BrandLogo';
 
@@ -124,6 +124,10 @@ export const Footer: React.FC = () => {
             >
               {link.platform === 'GitHub' ? (
                 <GithubMark className="w-4 h-4" />
+              ) : link.platform === 'X' ? (
+                <XMark className="w-4 h-4" />
+              ) : link.platform === 'dev.to' ? (
+                <DevtoMark className="text-[10px]" />
               ) : (
                 <LinkedinMark className="w-4 h-4" />
               )}

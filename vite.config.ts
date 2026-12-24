@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, loadEnv, Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { generateRobotsTxt, generateSitemapXml, normalizeSiteUrl } from './src/lib/seo.ts';
+import { CANONICAL_SITE_URL, generateRobotsTxt, generateSitemapXml, normalizeSiteUrl } from './src/lib/seo.ts';
 
 function neuralAtlasSeoPlugin(siteUrl: string): Plugin {
   const normalizedBase = normalizeSiteUrl(siteUrl);
@@ -56,41 +56,10 @@ function neuralAtlasSeoPlugin(siteUrl: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const vercelEnv = env.VERCEL_ENV || process.env.VERCEL_ENV || '';
-  const vercelHost =
-    vercelEnv === 'production'
-      ? env.VERCEL_PROJECT_PRODUCTION_URL ||
-        process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-        env.VERCEL_URL ||
-        process.env.VERCEL_URL ||
-        ''
-      : env.VERCEL_URL ||
-        process.env.VERCEL_URL ||
-        env.VERCEL_PROJECT_PRODUCTION_URL ||
-        process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-        '';
-  const normalizedVercelUrl = vercelHost
-    ? /^https?:\/\//i.test(vercelHost)
-      ? vercelHost
-      : `https://${vercelHost}`
-    : '';
-  // Netlify sets URL and DEPLOY_PRIME_URL on every build. Reading them keeps the
-  // sitemap and robots absolute even when VITE_SITE_URL is not configured, which
-  // is the difference between a valid sitemap and one full of relative <loc>s.
-  const netlifyUrl =
-    process.env.URL || process.env.DEPLOY_PRIME_URL || env.URL || env.DEPLOY_PRIME_URL || '';
-  const normalizedNetlifyUrl = netlifyUrl
-    ? /^https?:\/\//i.test(netlifyUrl)
-      ? netlifyUrl
-      : `https://${netlifyUrl}`
-    : '';
-  const DEFAULT_PRODUCTION_SITE_URL = 'https://abdalrahman-neural-atlas.pages.dev';
-  const configuredSiteUrl =
-    env.VITE_SITE_URL ||
-    process.env.VITE_SITE_URL ||
-    normalizedNetlifyUrl ||
-    normalizedVercelUrl ||
-    DEFAULT_PRODUCTION_SITE_URL;
+  // One canonical origin on every host: a mirror deployment (Netlify, Vercel)
+  // must not claim its own sitemap/canonical and split the site in search
+  // results. VITE_SITE_URL is the only override, for a future custom domain.
+  const configuredSiteUrl = env.VITE_SITE_URL || process.env.VITE_SITE_URL || CANONICAL_SITE_URL;
 
   return {
     plugins: [

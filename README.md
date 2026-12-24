@@ -16,12 +16,12 @@
     <img src="https://img.shields.io/badge/Three.js-Astrolabe-0f172a?style=flat-square&logo=threedotjs&logoColor=f8fafc" alt="Three.js" />
     <img src="https://img.shields.io/badge/Firebase-Firestore_%26_Auth-0f172a?style=flat-square&logo=firebase&logoColor=fbbf24" alt="Firebase" />
     <img src="https://img.shields.io/badge/PWA-Offline_Ready-0f172a?style=flat-square&logo=pwa&logoColor=22d3ee" alt="PWA" />
-    <a href="https://github.com/dahaliztupe-sketch/Neural-Atlas-/actions/workflows/ci.yml"><img src="https://github.com/dahaliztupe-sketch/Neural-Atlas-/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <a href="https://github.com/dahaliztupe-sketch/abdalrahmanmostafa/actions/workflows/ci.yml"><img src="https://github.com/dahaliztupe-sketch/abdalrahmanmostafa/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f172a?style=flat-square" alt="License: MIT" /></a>
   </p>
 
   <p>
-    <a href="https://neural-atlas-abdalrahman.netlify.app">Live Preview</a>
+    <a href="https://abdalrahman-neural-atlas.pages.dev">Live Site</a>
     ·
     <a href="./docs/ARCHITECTURE.md">Architecture</a>
     ·
@@ -41,7 +41,7 @@ This repository is the personal portfolio, academic documentation platform, and 
 
 The platform is engineered around **evidence-first documentation**:
 
-- **Strict separation of active practice and historical archive**: Main showcase entries (`Neural Atlas`, `J.A.R.V.I.S.`, `C++ & Problem Solving`, and live storefront `WANASBRAND`) are cleanly separated from archived experiments (`LOCAL AI AGENT` explicitly marked `Discontinued / Archived`, `Kalmeron-Two`, `Sanad`, `Ruwadverse`, `SmartLifeAI`).
+- **Strict separation of main work and archive**: Six main entries (`Neural Atlas`, `C++ & Problem Solving`, `Kalmeron-Two` experimental with development paused, `WANASBRAND` completed and offered for exclusive sale, `Death Valley OS` source only, `Free Work`) are cleanly separated from the concept archive (`J.A.R.V.I.S.`, not a product).
 - **Accurate academic & learning framing**: Preserves first-year Al-Azhar Intelligent Computing subjects cleanly, documents **Harvard CS50x** accurately as **`CS50x: Week 3`** (ongoing independent study, not completed or certified), distinguishes self-paced tracks (**Elzero C++**) from formal certificates, and records **GKS-U 2027** accurately as `Not Accepted`.
 - **Personal Knowledge Library & Skills**: Features structured depth-tiered skills (including practical Excel data organization and active Python study, without artificial proficiency percentages), ~age 12 self-learning background, and 8 bilingual first-person Learning Notes across 9 knowledge categories.
 
@@ -156,8 +156,8 @@ For deeper technical details (SWR cache invariants, KaTeX/Markdown security, and
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/dahaliztupe-sketch/Neural-Atlas-.git
-cd Neural-Atlas-
+git clone https://github.com/dahaliztupe-sketch/abdalrahmanmostafa.git
+cd abdalrahmanmostafa
 
 # 2. Install dependencies
 npm install
@@ -179,7 +179,7 @@ Defined in [`.env.example`](./.env.example):
 
 | Variable | Purpose | Required |
 | :--- | :--- | :---: |
-| `VITE_SITE_URL` | Public canonical origin (e.g. `https://neural-atlas.example.com`) used at build time for `sitemap.xml`, `robots.txt`, canonical tags, and OpenGraph image URLs. Falls back cleanly to runtime origin/relative paths if unset. | No |
+| `VITE_SITE_URL` | Optional canonical-origin override for a future custom domain, used at build time for `sitemap.xml`, `robots.txt`, canonical tags, and OpenGraph image URLs. When unset, everything canonicalises to `https://abdalrahman-neural-atlas.pages.dev` on every host. | No |
 | `GEMINI_API_KEY` | Runtime environment placeholder provided by the hosting template (not exposed to client code or required by public pages). | No |
 | `APP_URL` | Hosting runtime service URL injected in Cloud Run environments. | No |
 
@@ -194,7 +194,7 @@ Defined in [`.env.example`](./.env.example):
 | `npm run preview` | Serves the compiled `dist/` bundle locally via Vite preview |
 | `npm run lint` | Runs TypeScript static type checking (`tsc --noEmit`) |
 | `npm run lint:rules` | Validates `firestore.rules` with `@firebase/eslint-plugin-security-rules` |
-| `npm test` | Executes the unit, regression, and security-rules test suite across 11 `*.test.ts` files (`80` subtests) |
+| `npm test` | Executes the unit, regression, and security-rules test suite across 13 `*.test.ts` files (`96` tests, measured 2026-12-24) |
 | `npm run sync:github` | Runs full verification (`lint`, `lint:rules`, `test`, `build`) and pushes changes via `scripts/sync-github.sh` |
 | `npm run clean` | Removes the generated `dist/` directory |
 

@@ -10,9 +10,11 @@ import { ArrowRight, ArrowLeft, Terminal, ExternalLink } from 'lucide-react';
 interface ProjectCardProps {
   project: ProjectItem;
   onSelect?: (project: ProjectItem) => void;
+  /** Show problem / what I built / evidence lines (selected-work strip). */
+  showCaseStudy?: boolean;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, showCaseStudy }) => {
   const { isRtl, t, navigate } = useApp();
 
   const handleCardClick = () => {
@@ -83,6 +85,25 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           {isRtl ? project.descriptionAr : project.descriptionEn}
         </p>
 
+        {showCaseStudy && (
+          <dl className="space-y-3 mb-5 text-sm leading-relaxed">
+            {[
+              [t('caseProblem'), isRtl ? project.problemAr : project.problemEn],
+              [t('caseSolution'), isRtl ? project.approachAr : project.approachEn],
+              [t('caseEvidence'), isRtl ? project.outcomeAr : project.outcomeEn],
+            ]
+              .filter(([, value]) => Boolean(value))
+              .map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-secondary)]">
+                    {label}
+                  </dt>
+                  <dd className="text-[var(--color-text-muted)]">{value}</dd>
+                </div>
+              ))}
+          </dl>
+        )}
+
         {project.technologies.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-subtle)] mb-6">
             <Terminal className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
@@ -126,7 +147,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] gap-1 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] rounded-lg p-2"
-              aria-label={externalHref}
+              aria-label={`${isRtl ? project.titleAr : project.titleEn} — ${externalHref}`}
             >
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { COURSES } from '../data/portfolioData';
 import { CV_CONTENT } from '../data/cvData';
-import { Printer, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Printer, ArrowLeft, ArrowRight, FileText } from 'lucide-react';
 
 export const CvPage: React.FC = () => {
   const { t, isRtl, language, navigate, setSeoOverride } = useApp();
@@ -37,6 +37,15 @@ export const CvPage: React.FC = () => {
           <BackIcon className="w-4 h-4" aria-hidden="true" />
           <span>{t('cvBackLabel')}</span>
         </button>
+        <span className="flex flex-wrap items-center gap-2">
+          <a
+            href="/cv.html"
+            download="abdalrahman-mostafa-cv.html"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all"
+          >
+            <FileText className="w-4 h-4" aria-hidden="true" />
+            <span>{t('cvDownloadLabel')}</span>
+          </a>
         <button
           type="button"
           onClick={() => window.print()}
@@ -45,6 +54,7 @@ export const CvPage: React.FC = () => {
           <Printer className="w-4 h-4" aria-hidden="true" />
           <span>{content.printLabel}</span>
         </button>
+        </span>
       </div>
 
       <header className="space-y-2">

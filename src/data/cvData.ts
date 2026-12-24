@@ -58,7 +58,7 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
     headline: 'Intelligent Computing / Computer Science student, first year',
     location: 'Cairo, Egypt',
     summary:
-      'First-year Intelligent Computing student at Al-Azhar University in Cairo, self-learning programming since around age 12. Building a foundation in C++ and algorithms, learning Python alongside coursework, and shipping small projects that I direct and review myself.',
+      'First-year Intelligent Computing student at Al-Azhar University in Cairo, self-learning programming since around age 12. Building a foundation in C++ and algorithms, learning Python alongside coursework, and shipping small projects that I direct and review myself. Looking for an internship, freelance work, or a collaboration in AI or software.',
     educationHeading: 'Education',
     education: [
       {
@@ -93,13 +93,20 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
       {
         title: 'Kalmeron-Two',
         subtitle: 'Experimental platform for Arabic-speaking founders · AI-assisted',
-        points: ['Chat and sign-in work; payments and other parts are not enabled yet.'],
+        points: ['Live experiment: chat and sign-in work; payments are not enabled, and development is currently paused.'],
       },
       {
         title: 'WANASBRAND',
-        subtitle: 'Online store template, Arabic and English · AI-assisted',
+        subtitle: 'Completed Arabic online store · AI-assisted, finished by me',
         points: [
-          'Collections, cart and cash on delivery; started in Google AI Studio, then fixed and extended by me. Practice template with sample data: no products and no customers.',
+          'Collections, product pages, cart and cash-on-delivery checkout; started in Google AI Studio, then fixed, hardened and finished by me. Offered for exclusive sale as a whole; the public demo uses fictional data.',
+        ],
+      },
+      {
+        title: 'Free Work',
+        subtitle: 'Arabic daily-work tool for a contractor · AI-assisted',
+        points: [
+          'Publishing available places, worker applications, per-site attendance and shift records, role-based accounts, and a printable monthly page. Built and demoed on made-up data; not yet used with real workers.',
         ],
       },
       {
@@ -110,11 +117,7 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
           'No public repository; the practice is kept locally.',
         ],
       },
-      {
-        title: 'J.A.R.V.I.S.',
-        subtitle: 'Assistant concept, documented at a high level only, no deployment',
-      },
-    ],
+      ],
     skillsHeading: 'Skills, at their real level',
     skills: [
       {
@@ -146,6 +149,8 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
         value: 'linkedin.com/in/abdalrahmanmostafa',
         href: 'https://www.linkedin.com/in/abdalrahmanmostafa',
       },
+      { label: 'X', value: 'x.com/abdalrahman_mst', href: 'https://x.com/abdalrahman_mst' },
+      { label: 'dev.to', value: 'dev.to/abdalrahman_mst', href: 'https://dev.to/abdalrahman_mst' },
       { label: 'Email', value: 'abdalrahman32008@gmail.com', href: 'mailto:abdalrahman32008@gmail.com' },
     ],
     honestyNote:
@@ -157,7 +162,7 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
     headline: 'طالب الحوسبة الذكية / علوم الحاسب، السنة الأولى',
     location: 'القاهرة، مصر',
     summary:
-      'طالب في السنة الأولى بالحوسبة الذكية بكلية العلوم، جامعة الأزهر بالقاهرة، وأتعلم البرمجة بنفسي منذ نحو سن الثانية عشرة. أبني أساسًا في ++C والخوارزميات، وأتعلم Python بجانب الدراسة، وأنفذ مشاريع صغيرة أديرها وأراجعها بنفسي.',
+      'طالب في السنة الأولى بالحوسبة الذكية بكلية العلوم، جامعة الأزهر بالقاهرة، وأتعلم البرمجة بنفسي منذ نحو سن الثانية عشرة. أبني أساسًا في ++C والخوارزميات، وأتعلم Python بجانب الدراسة، وأنفذ مشاريع صغيرة أديرها وأراجعها بنفسي. أبحث عن تدريب أو عمل حر أو تعاون في الذكاء الاصطناعي أو البرمجيات.',
     educationHeading: 'التعليم',
     education: [
       {
@@ -192,13 +197,20 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
       {
         title: 'كلميرون — Kalmeron-Two',
         subtitle: 'منصة تجريبية للمؤسسين الناطقين بالعربية · بمساعدة الذكاء الاصطناعي',
-        points: ['المحادثة وتسجيل الدخول يعملان؛ المدفوعات وأجزاء أخرى غير مُفعّلة بعد.'],
+        points: ['تجربة حية: المحادثة وتسجيل الدخول يعملان؛ المدفوعات غير مفعّلة، والتطوير متوقف حاليًا.'],
       },
       {
         title: 'واناس براند — WANASBRAND',
-        subtitle: 'قالب متجر إلكتروني بالعربية والإنجليزية · بمساعدة الذكاء الاصطناعي',
+        subtitle: 'متجر إلكتروني عربي مكتمل · بمساعدة الذكاء الاصطناعي، وأنهيته بنفسي',
         points: [
-          'مجموعات وسلة ودفع عند الاستلام؛ بدأ في Google AI Studio ثم أصلحته ووسّعته. قالب تدريبي ببيانات تجريبية: لا منتجات ولا عملاء.',
+          'مجموعات وصفحات منتجات وسلة وإتمام طلب بالدفع عند الاستلام؛ بدأ في Google AI Studio ثم أصلحته وقوّيته وأنهيته. معروض للبيع الحصري كاملًا، والعرض العام ببيانات وهمية.',
+        ],
+      },
+      {
+        title: 'فري وورك — Free Work',
+        subtitle: 'أداة عربية للعمل اليومي لمقاول · بمساعدة الذكاء الاصطناعي',
+        points: [
+          'نشر الأماكن المتاحة، وتقديم العمال، وسجلات حضور وورديات لكل موقع، وحسابات بحسب الدور، وصفحة شهرية للطباعة. مبنية ومعروضة ببيانات وهمية؛ لم تُستخدم بعد مع عمال حقيقيين.',
         ],
       },
       {
@@ -209,11 +221,7 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
           'لا يوجد مستودع عام؛ التدريب محفوظ لديّ.',
         ],
       },
-      {
-        title: 'J.A.R.V.I.S.',
-        subtitle: 'فكرة مساعد شخصي، موثقة على مستوى عالٍ فقط، بلا نسخة منشورة',
-      },
-    ],
+      ],
     skillsHeading: 'المهارات بمستواها الحقيقي',
     skills: [
       {
@@ -245,6 +253,8 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
         value: 'linkedin.com/in/abdalrahmanmostafa',
         href: 'https://www.linkedin.com/in/abdalrahmanmostafa',
       },
+      { label: 'X', value: 'x.com/abdalrahman_mst', href: 'https://x.com/abdalrahman_mst' },
+      { label: 'dev.to', value: 'dev.to/abdalrahman_mst', href: 'https://dev.to/abdalrahman_mst' },
       { label: 'البريد', value: 'abdalrahman32008@gmail.com', href: 'mailto:abdalrahman32008@gmail.com' },
     ],
     honestyNote:

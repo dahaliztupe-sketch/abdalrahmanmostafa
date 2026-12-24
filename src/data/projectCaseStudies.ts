@@ -132,11 +132,11 @@ export const PROJECT_CASE_STUDIES: Record<string, ProjectCaseStudy> = {
   },
 
   wanasbrand: {
-    verified: '2026-12-16',
-    worksEn: 'The storefront, the collections pages and the cart flow render in Arabic RTL on a phone and on desktop.',
-    worksAr: 'واجهة المتجر وصفحات المجموعات ومسار السلة شغالين بالعربي RTL على الموبايل والحاسب.',
-    notYetEn: 'No payment provider is connected, so an order cannot actually be paid for online yet.',
-    notYetAr: 'مفيش مزوّد دفع متوصل، فالطلب لسه مش بيتدفع أونلاين فعلاً.',
+    verified: '2026-12-24',
+    worksEn: 'The completed Arabic store: storefront, collections, product pages, cart and cash-on-delivery checkout. The finished project is offered for exclusive sale as a whole.',
+    worksAr: 'المتجر العربي المكتمل: الواجهة والمجموعات وصفحات المنتجات والسلة وإتمام الطلب بالدفع عند الاستلام. المشروع المكتمل معروض للبيع الحصري كاملًا.',
+    notYetEn: 'The public demo runs on fictional data and takes no real orders; there are no real products or customers behind it.',
+    notYetAr: 'العرض العام يعمل ببيانات وهمية ولا يستقبل طلبات حقيقية؛ لا منتجات ولا عملاء حقيقيين خلفه.',
     decisions: [
       {
         titleEn: 'Arabic RTL first, not translated later',
@@ -198,11 +198,11 @@ export const PROJECT_CASE_STUDIES: Record<string, ProjectCaseStudy> = {
   },
 
   'kalmeron-two': {
-    verified: '2026-12-16',
-    worksEn: 'The chat and the sign-in flow.',
-    worksAr: 'الشات ومسار تسجيل الدخول.',
-    notYetEn: 'Payments and the rest of the platform are not enabled; it is a prototype I am learning from.',
-    notYetAr: 'الدفع وباقي المنصة مش مفعّلين؛ ده نموذج أولي بتعلم منه.',
+    verified: '2026-12-24',
+    worksEn: 'The live experiment: the chat and the sign-in flow.',
+    worksAr: 'التجربة الحية: الشات ومسار تسجيل الدخول.',
+    notYetEn: 'Payments and the rest of the platform are not enabled, and development is currently paused.',
+    notYetAr: 'الدفع وباقي المنصة مش مفعّلين، والتطوير متوقف حاليًا.',
     decisions: [
       {
         titleEn: 'Chat and auth before anything that looks finished',
