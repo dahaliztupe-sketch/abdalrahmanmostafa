@@ -30,7 +30,7 @@ VITE_SITE_URL="https://your-domain.example" npm run build
 ```
 
 - When set, Vite generates absolute URLs inside `dist/sitemap.xml`, `dist/robots.txt`, `<link rel="canonical">`, `og:url`, `og:image`, and `twitter:image`.
-- When left unset (such as multi-environment Cloud Run previews), the app resolves origins cleanly from `window.location.origin` at runtime and writes relative static paths.
+- When left unset, canonical, `sitemap.xml`, `robots.txt`, and JSON-LD all point to the official origin `https://abdalrahman-neural-atlas.pages.dev`, whichever mirror served the page (local development keeps its localhost origin).
 
 ---
 
@@ -38,7 +38,7 @@ VITE_SITE_URL="https://your-domain.example" npm run build
 
 All routes (`/`, `/about`, `/academic`, `/projects/:slug`, `/notes/:slug`, `/milestones`, `/connect`, `/admin`) use HTML5 History API navigation. Configure your static host or reverse proxy to rewrite unknown non-asset paths to `/index.html`:
 
-- **Netlify (`netlify.toml`)**: Preconfigured in [`netlify.toml`](../netlify.toml) with the SPA fallback (`/*` → `/index.html`, 200), PWA service worker revalidation headers (`/sw.js`, `/registerSW.js`, `/index.html`), immutable caching on `/assets/*`, and `Cross-Origin-Opener-Policy: same-origin-allow-popups` for Firebase Google Sign-In. This is the production host: <https://neural-atlas-abdalrahman.netlify.app>.
+- **Netlify (`netlify.toml`)**: Preconfigured in [`netlify.toml`](../netlify.toml) with the SPA fallback (`/*` → `/index.html`, 200), PWA service worker revalidation headers (`/sw.js`, `/registerSW.js`, `/index.html`), immutable caching on `/assets/*`, and `Cross-Origin-Opener-Policy: same-origin-allow-popups` for Firebase Google Sign-In. The Netlify deployment is a mirror only; the canonical production site is Cloudflare Pages: <https://abdalrahman-neural-atlas.pages.dev>.
 - **Firebase Hosting (`firebase.json`)**:
   ```json
   {

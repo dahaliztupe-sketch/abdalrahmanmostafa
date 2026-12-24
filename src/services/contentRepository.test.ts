@@ -290,8 +290,8 @@ test('Baseline sync reconciles CS50x Week 3 and Kalmeron-Two while preserving cr
   assert.equal(syncedProject.visibility, 'public');
   assert.equal(syncedProject.archiveGroup, 'showcase');
   assert.equal(syncedProject.featuredOnHome, false);
-  assert.equal(syncedProject.statusEn, 'Experimental · Active Development');
-  assert.equal(syncedProject.statusAr, 'تجريبي · قيد التطوير النشط');
+  assert.equal(syncedProject.statusEn, 'Experimental · Live, Development Paused');
+  assert.equal(syncedProject.statusAr, 'تجريبي · حي، والتطوير متوقف حاليًا');
 
   const defaults = buildDefaultProfileSettings();
   const customTrack = {

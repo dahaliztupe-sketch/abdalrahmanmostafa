@@ -43,7 +43,6 @@ import {
   FileText,
   RefreshCw,
   AlertTriangle,
-  Compass,
   MessageSquare,
 } from 'lucide-react';
 
@@ -322,41 +321,19 @@ export const HomePage: React.FC = () => {
               {isRtl ? publicProfile.bioAr : publicProfile.bioEn}
             </p>
 
+            <p className="text-base font-medium text-[var(--color-text)] leading-relaxed max-w-xl">
+              {t('heroGoal')}
+            </p>
+
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <button
                 type="button"
                 onClick={() => navigate('/projects')}
                 className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[var(--color-primary-solid)] text-white font-semibold text-sm hover:bg-[var(--color-primary-hover)] transition-colors inline-flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]"
               >
-                <span>{t('btnExploreProjects')}</span>
+                <span>{t('heroCtaProjects')}</span>
                 <DirectionalArrow className="w-4 h-4" aria-hidden="true" />
               </button>
-
-              <button
-                type="button"
-                onClick={() => navigate('/academic')}
-                className="na-mineral-card na-mineral-card-interactive px-5 py-2.5 min-h-[44px] rounded-xl text-[var(--color-text)] font-medium text-sm inline-flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-              >
-                <BookOpen className="w-4 h-4 text-[var(--color-secondary)]" aria-hidden="true" />
-                <span>{t('btnExploreCourses')}</span>
-              </button>
-            </div>
-
-            {/* Compact Unboxed Proof Line */}
-            <div className="na-hero-meta pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--color-text-subtle)]">
-              <span>
-                {isRtl
-                  ? `${courses.length} مقررات أكاديمية منشورة`
-                  : `${courses.length} Published Academic Courses`}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {isRtl
-                  ? `${featuredProjects.length} مشاريع رئيسية · ${projects.length} إجمالي الإدخالات`
-                  : `${featuredProjects.length} Active Showcase · ${projects.length} Total Entries`}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{termDisplay}</span>
             </div>
           </div>
 
@@ -409,10 +386,10 @@ export const HomePage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[var(--color-secondary)] mb-1">
                 <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isRtl ? 'أعمال مختارة' : 'SELECTED WORK'}</span>
+                <span>{t('selectedWorkKicker')}</span>
               </div>
               <h2 className="text-2xl font-bold text-[var(--color-text)] tracking-tight">
-                {isRtl ? 'ثلاثة أشياء بنيتها، واللي اتكسر فيها' : 'Three things I built, and what broke in them'}
+                {t('selectedWorkTitle')}
               </h2>
             </div>
             <button
@@ -420,14 +397,14 @@ export const HomePage: React.FC = () => {
               onClick={() => navigate('/projects')}
               className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] transition-colors cursor-pointer self-start md:self-auto focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] rounded-sm"
             >
-              <span>{isRtl ? 'كل المشاريع' : 'All projects'}</span>
+              <span>{t('selectedWorkAll')}</span>
               <DirectionalArrow className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {selectedProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} showCaseStudy />
             ))}
           </div>
         </section>
@@ -803,14 +780,20 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. About & Connect Invitation */}
+      {/* 7. What I am looking for */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-4 pointer-events-auto">
         <div className="na-mineral-card p-6 sm:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-2">
+            <div className="text-xs font-mono text-[var(--color-secondary)]">
+              {t('lookingForKicker')}
+            </div>
             <h2 className="text-xl font-bold text-[var(--color-text)] tracking-tight">
-              {t('homeAboutConnectTitle')}
+              {t('lookingForTitle')}
             </h2>
             <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
+              {t('lookingForBody')}
+            </p>
+            <p className="text-xs text-[var(--color-text-subtle)] leading-relaxed">
               {t('homeAboutConnectDesc')}
             </p>
           </div>
@@ -818,11 +801,11 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => navigate('/about')}
+              onClick={() => navigate('/cv')}
               className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-hover)] hover:border-[var(--color-primary)] text-xs font-semibold text-[var(--color-text)] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
             >
-              <Compass className="w-3.5 h-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
-              <span>{t('homeAboutBtn')}</span>
+              <FileText className="w-3.5 h-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
+              <span>{t('lookingForCv')}</span>
             </button>
 
             <button
@@ -831,7 +814,7 @@ export const HomePage: React.FC = () => {
               className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[var(--color-primary-solid)] hover:bg-[var(--color-primary-hover)] text-white text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
             >
               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{t('homeConnectBtn')}</span>
+              <span>{t('lookingForCta')}</span>
             </button>
           </div>
         </div>

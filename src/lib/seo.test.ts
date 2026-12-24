@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildStructuredDataJsonLd,
+  CANONICAL_SITE_URL,
   generateRobotsTxt,
   generateSitemapXml,
   normalizeSiteUrl,
@@ -65,7 +66,13 @@ test('home generates WebSite schema with Al-Azhar University affiliation and pub
   const author = jsonLd.author as Record<string, unknown>;
   assert.equal(author['@type'], 'Person');
   assert.equal((author.affiliation as Record<string, unknown>)['@type'], 'CollegeOrUniversity');
-  assert.deepEqual(author.sameAs, [SAMPLE_PROFILE.githubUrl, SAMPLE_PROFILE.linkedinUrl]);
+  assert.deepEqual(author.sameAs, [
+    SAMPLE_PROFILE.githubUrl,
+    SAMPLE_PROFILE.linkedinUrl,
+    'https://www.linkedin.com/in/abdalrahmanmostafa',
+    'https://x.com/abdalrahman_mst',
+    'https://dev.to/abdalrahman_mst',
+  ]);
 });
 
 test('academic generates CollectionPage with Course ItemList', () => {
@@ -144,17 +151,25 @@ test('resolveBaseSiteUrl and sitemap/robots generators operate safely with and w
   assert.equal(normalizeSiteUrl('javascript:alert(1)'), '');
   assert.equal(resolveBaseSiteUrl('https://prod.example.com/', 'http://localhost:3000'), 'https://prod.example.com');
   assert.equal(resolveBaseSiteUrl('', 'http://localhost:3000'), 'http://localhost:3000');
+  // Any deployed mirror canonicalises to the one official origin.
+  assert.equal(
+    resolveBaseSiteUrl('', 'https://neural-atlas-abdalrahman.netlify.app'),
+    CANONICAL_SITE_URL
+  );
+  assert.equal(CANONICAL_SITE_URL, 'https://abdalrahman-neural-atlas.pages.dev');
 
   const xmlWithHost = generateSitemapXml('https://prod.example.com');
   assert.ok(xmlWithHost.includes('<loc>https://prod.example.com/projects</loc>'));
   assert.ok(!xmlWithHost.includes('/admin'));
 
-  const xmlRelative = generateSitemapXml('');
-  assert.ok(xmlRelative.includes('<loc>/projects</loc>'));
+  const xmlDefault = generateSitemapXml('');
+  assert.ok(xmlDefault.includes(`<loc>${CANONICAL_SITE_URL}/projects</loc>`));
+  assert.equal(xmlDefault.includes('netlify.app'), false);
 
   const robots = generateRobotsTxt('https://prod.example.com');
   assert.ok(robots.includes('Disallow: /admin'));
   assert.ok(robots.includes('Sitemap: https://prod.example.com/sitemap.xml'));
+  assert.ok(generateRobotsTxt('').includes(`Sitemap: ${CANONICAL_SITE_URL}/sitemap.xml`));
 });
 
 test('sitemap lists the CV page and every public project page', () => {

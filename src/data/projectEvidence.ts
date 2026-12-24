@@ -52,15 +52,15 @@ export const PROJECT_EVIDENCE: Record<string, ProjectEvidence> = {
     images: [
       {
         src: '/projects/wanasbrand-home.webp',
-        altEn: 'WANASBRAND store template homepage with the atelier headline and collection imagery',
-        altAr: 'الصفحة الرئيسية لقالب متجر واناس براند مع العنوان الرئيسي وصور المجموعة',
-        captionEn: 'Store template homepage, desktop',
-        captionAr: 'الصفحة الرئيسية لقالب المتجر على الحاسب',
+        altEn: 'WANASBRAND completed Arabic store homepage with the atelier headline and collection imagery',
+        altAr: 'الصفحة الرئيسية لمتجر واناس براند العربي المكتمل مع العنوان الرئيسي وصور المجموعة',
+        captionEn: 'Store homepage, desktop',
+        captionAr: 'الصفحة الرئيسية للمتجر على الحاسب',
       },
       {
         src: '/projects/wanasbrand-collections.webp',
-        altEn: 'WANASBRAND collections page with category filters and product cards',
-        altAr: 'صفحة المجموعات في قالب واناس براند مع تصفية الفئات وبطاقات المنتجات',
+        altEn: 'WANASBRAND store collections page with category filters and product cards',
+        altAr: 'صفحة المجموعات في متجر واناس براند مع تصفية الفئات وبطاقات المنتجات',
         captionEn: 'Collections page, desktop',
         captionAr: 'صفحة المجموعات على الحاسب',
       },

@@ -31,9 +31,9 @@ export const OWNER_INFO = {
   semesterEn: 'First Year · Faculty of Science, Al-Azhar University, Cairo',
   semesterAr: 'السنة الأولى · كلية العلوم، جامعة الأزهر، القاهرة',
   bioEn:
-    'First-year Intelligent Computing / Computer Science student at Al-Azhar University in Cairo, Egypt. Self-learning programming since around age 12 through experimentation, independent research, and practical projects while building a rigorous technical foundation before specializing deeply.',
+    'I study Intelligent Computing at Al-Azhar University in Cairo and build small, working AI and software projects. This site documents what I built, what broke, and what I am still learning.',
   bioAr:
-    'طالب بالسنة الأولى في مسار الحوسبة الذكية وعلوم الحاسب بجامعة الأزهر في القاهرة، مصر. بدأت رحلة التعلّم الذاتي في البرمجة منذ نحو الثانية عشرة من عمري عبر التجريب والبحث المستقل وبناء مشاريع عملية، مع التركيز على ترسيخ أساس تقني متين قبل التخصص الدقيق.',
+    'أدرس الحوسبة الذكية بجامعة الأزهر في القاهرة، وأبني مشاريع صغيرة شغّالة في الذكاء الاصطناعي والبرمجيات. هذا الموقع يوثق ما بنيته، وما تعطّل، وما زلت أتعلمه.',
   backgroundEn:
     'My path into computing began around age 12 with independent self-study—exploring how software works by reading, testing ideas directly, and building small experiments. Today, alongside first-year university studies at Al-Azhar University, I prioritize understanding fundamentals first: problem solving in C++, algorithmic reasoning, systems architecture, and early explorations in artificial intelligence and local AI systems.',
   backgroundAr:
@@ -1091,7 +1091,7 @@ export const PROJECTS: ProjectItem[] = [
     visibility: 'public',
     archiveGroup: 'showcase',
     featuredOnHome: true,
-    repoUrl: 'https://github.com/dahaliztupe-sketch/Neural-Atlas-',
+    repoUrl: 'https://github.com/dahaliztupe-sketch/abdalrahmanmostafa',
     descriptionEn:
       'Neural Atlas is my personal archive and digital gallery. I collect my path, my projects and what I am still learning in it. I built it with the help of AI tools, and I decide and review the content.',
     descriptionAr:
@@ -1128,12 +1128,12 @@ export const PROJECTS: ProjectItem[] = [
     id: 'jarvis-ai-assistant',
     titleEn: 'J.A.R.V.I.S.',
     titleAr: 'مشروع J.A.R.V.I.S. (استكشاف مساعد ذكاء اصطناعي)',
-    statusEn: 'Concept Exploration',
-    statusAr: 'استكشاف مفاهيمي لمشروع مساعد ذكي',
+    statusEn: 'Concept Archive · Not a Product',
+    statusAr: 'أرشيف مفاهيمي · ليس منتجًا',
     statusType: 'experimental',
     visibility: 'public',
-    archiveGroup: 'showcase',
-    featuredOnHome: true,
+    archiveGroup: 'experiments_discontinued',
+    featuredOnHome: false,
     descriptionEn:
       'An independent intelligent personal assistant concept focused on planning, structured interaction, and modular boundaries—documented strictly at a high level.',
     descriptionAr:
@@ -1204,17 +1204,17 @@ export const PROJECTS: ProjectItem[] = [
     id: 'kalmeron-two',
     titleEn: 'Kalmeron-Two (Experimental Architecture Prototype)',
     titleAr: 'Kalmeron-Two (نموذج معماري تجريبي)',
-    statusEn: 'Experimental · Active Development',
-    statusAr: 'تجريبي · قيد التطوير النشط',
-    statusType: 'experimental',
+    statusEn: 'Experimental · Live, Development Paused',
+    statusAr: 'تجريبي · حي، والتطوير متوقف حاليًا',
+    statusType: 'paused',
     visibility: 'public',
     archiveGroup: 'showcase',
     featuredOnHome: false,
     repoUrl: 'https://github.com/dahaliztupe-sketch/Kalmeron-Two',
     descriptionEn:
-      'Kalmeron is an experimental platform for Arabic-speaking company founders, built with the help of AI. Chat and sign-in work. Payments and other parts are not enabled yet. I am learning from it how a platform of this size is built.',
+      'Kalmeron is an experimental platform for Arabic-speaking company founders, built with the help of AI. It is live: chat and sign-in work, payments are not enabled, and development is currently paused. I learned from it how a platform of this size is built.',
     descriptionAr:
-      'كالمرون مشروع تجريبي لمنصة عربية لمؤسسي الشركات، بنيته بمساعدة الذكاء الاصطناعي. المحادثة وتسجيل الدخول تعمل، أما الدفع وأجزاء أخرى فلم تُفعّل بعد. أتعلم منه كيف تُبنى منصة بهذا الحجم.',
+      'كالمرون منصة تجريبية عربية لمؤسسي الشركات، بنيتها بمساعدة الذكاء الاصطناعي. هي حية الآن: المحادثة وتسجيل الدخول يعملان، والمدفوعات غير مفعّلة، والتطوير متوقف حاليًا. تعلمت منها كيف تُبنى منصة بهذا الحجم.',
     roleEn: 'Directed development using AI tools',
     roleAr: 'توجيه التطوير باستخدام أدوات الذكاء الاصطناعي',
     problemEn:
@@ -1226,56 +1226,55 @@ export const PROJECTS: ProjectItem[] = [
     approachAr:
       'تجميع بنية تجريبية متعددة الخدمات تشمل واجهات Next.js 16 وReact 19، وخدمات Python FastAPI وLangGraph تجريبية، وتحويلات DuckDB/dbt محلية.',
     outcomeEn:
-      'Running in production at kalmeron-two.vercel.app and developed in the open on GitHub; commercial billing, payments and several other parts remain unenabled.',
+      'Live at kalmeron-two.vercel.app with the code open on GitHub; development is currently paused, and payments and several other parts remain unenabled.',
     outcomeAr:
-      'يعمل في الإنتاج على kalmeron-two.vercel.app ويُطوَّر علناً على GitHub، مع بقاء الفوترة والدفع وأجزاء أخرى غير مفعّلة.',
+      'حي على kalmeron-two.vercel.app والكود مفتوح على GitHub؛ التطوير متوقف حاليًا، والمدفوعات وأجزاء أخرى غير مفعّلة.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'DuckDB'],
     fullOverviewEn: [
       'Contains an exploratory Next.js 16 / React 19 workspace layout paired with Python FastAPI and LangGraph orchestration modules.',
       'Includes local analytical pipeline experimentation with DuckDB and dbt without live external production data.',
-      'Live in production while it is still being developed; billing, payments and several other parts remain unenabled.',
+      'Live as an experiment; development is currently paused, and billing, payments and several other parts remain unenabled.',
     ],
     fullOverviewAr: [
       'يضم واجهة تجريبية مبنية على Next.js 16 وReact 19 مرتبطة بوحدات تجريبية عبر Python FastAPI وLangGraph.',
       'يتضمن تجربة لمسار بيانات محلي باستخدام DuckDB وdbt دون الاعتماد على بيانات عملاء حقيقية.',
-      'يعمل في الإنتاج بينما لا يزال قيد التطوير، مع بقاء الفوترة والدفع وأجزاء أخرى غير مفعّلة.',
+      'حي كتجربة؛ التطوير متوقف حاليًا، والفوترة والمدفوعات وأجزاء أخرى غير مفعّلة.',
     ],
   },
   {
     id: 'wanasbrand',
     titleEn: 'WANASBRAND',
     titleAr: 'WANASBRAND — متجر إلكتروني',
-    statusEn: 'Learning & Practicing',
-    statusAr: 'تعلّم وتدريب',
-    statusType: 'practicing',
+    statusEn: 'Completed · Offered for Exclusive Sale',
+    statusAr: 'مكتمل · معروض للبيع الحصري',
+    statusType: 'completed',
     visibility: 'public',
     archiveGroup: 'showcase',
     featuredOnHome: true,
     descriptionEn:
-      'WANASBRAND is an online store template in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio and was AI-assisted, then I fixed and improved it. It is the example I use when I offer to build a store for a brand, and I learn from it how a full store works. It has no real products or customers of its own.',
+      'WANASBRAND is a completed Arabic online store for brands that sell by direct message, with cash on delivery: collections, product pages, a cart, and checkout. The code started with Google AI Studio and AI assistance, then I fixed, hardened, and finished it. The finished project is offered for exclusive sale as a whole; it is not a service I sell copies of, and the demo uses fictional data with no real products or customers.',
     descriptionAr:
-      'واناس براند قالب متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio وبأدوات ذكاء اصطناعي، ثم أصلحته وحسنته. صار المثال الذي أستخدمه عندما أعرض بناء متجر لعلامة تجارية، وأتعلم منه كيف يعمل متجر كامل. لا يحتوي منتجات ولا عملاء حقيقيين خاصين به.',
-    roleEn: 'AI-Directed Storefront Builder & Product Owner',
-    roleAr: 'توجيه البناء بأدوات الذكاء الاصطناعي وإدارة المتجر',
+      'واناس براند متجر إلكتروني عربي مكتمل للعلامات التي تبيع بالرسائل المباشرة، مع الدفع عند الاستلام: مجموعات وصفحات منتجات وسلة وإتمام طلب. بدأ الكود في Google AI Studio وبمساعدة الذكاء الاصطناعي، ثم أصلحته وقوّيته وأنهيته. المشروع المكتمل معروض للبيع الحصري كاملًا؛ ليس خدمة أبيع نسخًا منها، والعرض التجريبي ببيانات وهمية بلا منتجات أو عملاء حقيقيين.',
+    roleEn: 'Directed, reviewed, and finished it using AI tools',
+    roleAr: 'أدرت البناء وراجعته وأنهيته بأدوات الذكاء الاصطناعي',
     problemEn:
-      'Learning how a full online storefront template works: product browsing, cart and cash on delivery.',
+      'Egyptian brands that sell through direct messages need a real storefront: browsing, a cart, and cash-on-delivery checkout in Arabic, without a heavy platform.',
     problemAr:
-      'تعلّم كيف يعمل قالب متجر إلكتروني كامل: تصفح المنتجات والسلة والدفع عند الاستلام.',
+      'العلامات المصرية التي تبيع بالرسائل المباشرة تحتاج واجهة متجر حقيقية: تصفح وسلة وإتمام طلب بالدفع عند الاستلام، بالعربية، دون منصة ثقيلة.',
     approachEn:
-      'Directed AI development tools using Next.js, Firebase, and Vercel deployment workflows.',
+      'Built with Next.js and Firebase under my direction, then reviewed, fixed, and hardened by me: single-use vouchers, checkout rules, and security headers were tested before calling it done.',
     approachAr:
-      'بُني بتوجيه أدوات الذكاء الاصطناعي عبر Next.js وFirebase والنشر على Vercel.',
-    outcomeEn: 'A working practice template with sample data. Live demo at wanasbrand.vercel.app; it takes no real orders.',
-    outcomeAr: 'قالب تدريبي يعمل ببيانات تجريبية. العرض الحي على wanasbrand.vercel.app ولا يستقبل طلبات حقيقية.',
+      'بُني بـ Next.js وFirebase تحت إدارتي، ثم راجعته وأصلحته وقوّيته: قسائم أحادية الاستخدام وقواعد إتمام طلب وترويسات أمان اختُبرت قبل اعتباره مكتملًا.',
+    outcomeEn: 'A completed store, offered for exclusive sale as a whole. The public demo runs on fictional data and takes no real orders.',
+    outcomeAr: 'متجر مكتمل، معروض للبيع الحصري كاملًا. العرض العام يعمل ببيانات وهمية ولا يستقبل طلبات حقيقية.',
     technologies: ['Next.js', 'Firebase', 'Vercel', 'AI-Directed'],
-    url: 'https://wanasbrand.vercel.app',
     fullOverviewEn: [
-      'WANASBRAND: a practice online store template, built by directing AI tools (Next.js, Firebase, Vercel) and then reviewed and fixed by me.',
-      'It uses sample data only and has no real products or customers.',
+      'WANASBRAND: a completed Arabic cash-on-delivery store, built by directing AI tools (Next.js, Firebase) and then reviewed, fixed, and hardened by me.',
+      'The finished project is offered for exclusive sale as a whole. The public demo uses fictional data only, with no real products or customers.',
     ],
     fullOverviewAr: [
-      'قالب متجر إلكتروني للتدريب بُني بتوجيه أدوات الذكاء الاصطناعي (Next.js وFirebase وVercel) ثم راجعته وأصلحته.',
-      'يستخدم بيانات تجريبية فقط ولا يحتوي منتجات ولا عملاء حقيقيين.',
+      'واناس براند: متجر عربي مكتمل بالدفع عند الاستلام، بُني بتوجيه أدوات الذكاء الاصطناعي (Next.js وFirebase) ثم راجعته وأصلحته وقوّيته.',
+      'المشروع المكتمل معروض للبيع الحصري كاملًا. العرض العام ببيانات وهمية فقط، بلا منتجات أو عملاء حقيقيين.',
     ],
   },
   {
@@ -1379,6 +1378,20 @@ export const SOCIAL_LINKS: SocialLink[] = [
     url: 'https://www.linkedin.com/in/abdalrahmanmostafa/',
     labelEn: 'LinkedIn Profile',
     labelAr: 'الملف الشخصي على لينكد إن',
+    isAvailable: true,
+  },
+  {
+    platform: 'X',
+    url: 'https://x.com/abdalrahman_mst',
+    labelEn: 'X Profile (@abdalrahman_mst)',
+    labelAr: 'حساب X ‏(@abdalrahman_mst)',
+    isAvailable: true,
+  },
+  {
+    platform: 'dev.to',
+    url: 'https://dev.to/abdalrahman_mst',
+    labelEn: 'dev.to Profile (abdalrahman_mst)',
+    labelAr: 'حساب dev.to ‏(abdalrahman_mst)',
     isAvailable: true,
   },
 ];

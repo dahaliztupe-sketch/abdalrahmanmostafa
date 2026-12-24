@@ -75,21 +75,21 @@ test('academic program contains owner-provided Al-Azhar context and Semester 1 a
   assert.ok(ACADEMIC_PROGRAM.verificationDisclaimerAr.includes('مُدخلة من قِبل صاحب الموقع'));
 });
 
-test('projects expose 7 main showcase entries and an empty archive (only projects with real evidence)', () => {
-  assert.equal(PROJECTS.length, 7, 'Must have 7 main showcase entries and no archive entry');
+test('projects expose 6 main showcase entries plus the J.A.R.V.I.S. concept archive', () => {
+  assert.equal(PROJECTS.length, 7, 'Must have 6 showcase entries and 1 concept-archive entry');
 
   const publicProjects = PROJECTS.filter((p) => p.visibility === 'public');
   const showcaseProjects = PROJECTS.filter((p) => p.archiveGroup === 'showcase');
   const archiveProjects = PROJECTS.filter((p) => p.archiveGroup === 'experiments_discontinued');
   assert.equal(publicProjects.length, 7);
-  assert.equal(showcaseProjects.length, 7);
-  assert.equal(archiveProjects.length, 0);
+  assert.equal(showcaseProjects.length, 6);
+  assert.equal(archiveProjects.length, 1);
+  assert.deepEqual(archiveProjects.map((p) => p.id), ['jarvis-ai-assistant']);
 
   assert.deepEqual(
     showcaseProjects.map((p) => p.id),
     [
       'neural-atlas',
-      'jarvis-ai-assistant',
       'cpp-problem-solving',
       'kalmeron-two',
       'wanasbrand',
@@ -100,7 +100,8 @@ test('projects expose 7 main showcase entries and an empty archive (only project
 
   const jarvis = PROJECTS.find((p) => p.id === 'jarvis-ai-assistant');
   assert.ok(jarvis, 'J.A.R.V.I.S. must exist');
-  assert.equal(jarvis.featuredOnHome, true);
+  assert.equal(jarvis.featuredOnHome, false, 'J.A.R.V.I.S. must not appear in active development');
+  assert.equal(jarvis.archiveGroup, 'experiments_discontinued');
   assert.equal(jarvis.statusType, 'experimental', 'J.A.R.V.I.S. is a concept exploration, not in development');
   assert.equal(jarvis.technologies.includes('Python'), false, 'Python is a planned next step, not yet active stack');
   assert.equal(jarvis.descriptionEn.includes('LOCAL AI AGENT'), false);
@@ -118,9 +119,11 @@ test('projects expose 7 main showcase entries and an empty archive (only project
   const kalmeron = PROJECTS.find((p) => p.id === 'kalmeron-two');
   assert.ok(kalmeron, 'Kalmeron-Two entry must exist');
   assert.equal(kalmeron.visibility, 'public');
-  assert.equal(kalmeron.archiveGroup, 'showcase', 'Kalmeron-Two is active and belongs in the showcase');
+  assert.equal(kalmeron.archiveGroup, 'showcase', 'Kalmeron-Two stays listed as a main entry, honestly paused');
   assert.equal(kalmeron.featuredOnHome, false);
-  assert.equal(kalmeron.statusType, 'experimental');
+  assert.equal(kalmeron.statusType, 'paused', 'Kalmeron-Two is live but development is paused');
+  assert.ok(kalmeron.statusEn.includes('Paused'));
+  assert.ok(kalmeron.descriptionEn.includes('payments are not enabled'));
   assert.equal(kalmeron.repoUrl, 'https://github.com/dahaliztupe-sketch/Kalmeron-Two');
 
   const wanasbrand = PROJECTS.find((p) => p.id === 'wanasbrand');
@@ -128,13 +131,15 @@ test('projects expose 7 main showcase entries and an empty archive (only project
   assert.equal(wanasbrand.visibility, 'public');
   assert.equal(wanasbrand.archiveGroup, 'showcase');
   assert.equal(wanasbrand.featuredOnHome, true);
-  assert.equal(wanasbrand.statusType, 'practicing');
-  assert.equal(wanasbrand.statusEn, 'Learning & Practicing');
+  assert.equal(wanasbrand.statusType, 'completed');
+  assert.equal(wanasbrand.statusEn, 'Completed · Offered for Exclusive Sale');
+  assert.equal(wanasbrand.url, undefined, 'No sale/demo link in the personal portfolio');
   assert.equal(
-    wanasbrand.url,
-    'https://wanasbrand.vercel.app',
-    'WANASBRAND shows the live demo; the copy must still say it takes no real orders'
+    wanasbrand.descriptionEn.includes('offer to build a store'),
+    false,
+    'WANASBRAND must not be presented as a store-building service offer'
   );
+  assert.ok(wanasbrand.descriptionEn.includes('exclusive sale'));
 
   for (const slug of ['sanad', 'ruwadverse', 'smartlifeai', 'local-ai-agent']) {
     assert.equal(PROJECTS.some((p) => p.id === slug), false, `${slug} has no repo evidence and is removed`);
@@ -294,7 +299,7 @@ test('public data and translations contain zero banned claims, removed job detai
   }
 });
 
-test('social links contain verified GitHub and LinkedIn and CONTACT_EMAIL matches owner constant', () => {
+test('social links contain the official GitHub, LinkedIn, X and dev.to profiles', () => {
   const github = SOCIAL_LINKS.find((s) => s.platform === 'GitHub');
   assert.ok(github);
   assert.equal(github.url, 'https://github.com/dahaliztupe-sketch');
@@ -302,6 +307,14 @@ test('social links contain verified GitHub and LinkedIn and CONTACT_EMAIL matche
   const linkedin = SOCIAL_LINKS.find((s) => s.platform === 'LinkedIn');
   assert.ok(linkedin);
   assert.equal(linkedin.url, 'https://www.linkedin.com/in/abdalrahmanmostafa/');
+
+  const x = SOCIAL_LINKS.find((s) => s.platform === 'X');
+  assert.ok(x);
+  assert.equal(x.url, 'https://x.com/abdalrahman_mst');
+
+  const devto = SOCIAL_LINKS.find((s) => s.platform === 'dev.to');
+  assert.ok(devto);
+  assert.equal(devto.url, 'https://dev.to/abdalrahman_mst');
 
   const email = SOCIAL_LINKS.find((s) => s.platform.toLowerCase().includes('email'));
   assert.equal(email, undefined, 'Must not place email inside SOCIAL_LINKS');
